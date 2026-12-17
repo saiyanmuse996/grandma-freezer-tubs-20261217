@@ -1,25 +1,25 @@
-"""Grandma's text: practised on herself first, trailer included."""
-from pathlib import Path
+"""Ignore your calls faster: one entry, written verbatim for the blind judge."""
 
-LINE = (
-    "I sent this text to myself first to practise, so if you get it "
-    "twice, pretend the first was a trailer."
-)
-assert 1 <= len(LINE) <= 120, len(LINE)
-assert "\n" not in LINE and LINE.strip() == LINE
+import os
+
+ENTRY = 'I learned to text so I could ignore your calls faster, sweetie — now eat, you look thin in that profile picture.'
+
+assert 1 <= len(ENTRY) <= 120, len(ENTRY)
 
 
-def deliver() -> Path:
-    folder = Path("/output")
+def main():
     try:
-        folder.mkdir(parents=True, exist_ok=True)
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        folder = Path("output")
-        folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(LINE + "\n", encoding="utf-8")
-    return target
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
-    print(deliver(), len(LINE), LINE)
+    main()
