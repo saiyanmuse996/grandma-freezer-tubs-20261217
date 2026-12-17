@@ -1,0 +1,24 @@
+"""Grandma's text: soup for twelve, inheritance in labelled tubs."""
+from pathlib import Path
+
+LINE = (
+    "Dear, I made soup for twelve and froze eleven portions; your "
+    "inheritance is now mostly labelled tubs in my freezer."
+)
+assert 1 <= len(LINE) <= 120, len(LINE)
+
+
+def deliver() -> Path:
+    folder = Path("/output")
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        folder = Path("output")
+        folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    return target
+
+
+if __name__ == "__main__":
+    print(deliver(), len(LINE), LINE)
