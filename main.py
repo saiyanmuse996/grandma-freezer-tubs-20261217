@@ -1,9 +1,9 @@
-"""Grandma's text: soup for twelve, inheritance in labelled tubs."""
+"""Grandma's text: practised on herself first, trailer included."""
 from pathlib import Path
 
 LINE = (
-    "Dear, I made soup for twelve and froze eleven portions; your "
-    "inheritance is now mostly labelled tubs in my freezer."
+    "I sent this text to myself first to practise, so if you get it "
+    "twice, pretend the first was a trailer."
 )
 assert 1 <= len(LINE) <= 120, len(LINE)
 assert "\n" not in LINE and LINE.strip() == LINE
